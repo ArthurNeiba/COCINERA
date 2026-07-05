@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¿Quieres ser mi novia?</title>
+    <title>¿Quieres mi Cheff?</title>
     <style>
         * {
             box-sizing: border-box;
@@ -94,7 +94,7 @@
 <body>
 
     <div class="container" id="card">
-        <h1 id="pregunta">¿Quieres ser mi cocinera?💕🥰</h1>
+        <h1 id="pregunta">¿Quieres cociner para mí? 🥰</h1>
         <div class="buttons" id="btn-container">
             <button class="btn-principal" id="btn-izq" onclick="clickIzquierdo()">Sí</button>
             <button class="btn-secundario" id="btn-der" onclick="clickDerecho()">No</button>
@@ -104,7 +104,7 @@
     <script>
         let fase = 1;
 
-        // Guarda los elementos para no repetir código
+       
         const pregunta = document.getElementById('pregunta');
         const btnIzq = document.getElementById('btn-izq');
         const btnDer = document.getElementById('btn-der');
@@ -149,27 +149,27 @@
 
             if (fase === 2) {
                 pregunta.innerText = "¿Estás segura de lo que estás eligiendo?🤔";
-                btnIzq.innerText = "Sí"; // Sí, estoy segura de rechazar
-                btnDer.innerText = "No"; // No, no estoy segura
+                btnIzq.innerText = "Sí"; 
+                btnDer.innerText = "No"; 
             } 
             
             else if (fase === 3) {
                 pregunta.innerText = "¿Realmente estás segura de que no quieres ser mi cocinera?🙁";
-                btnIzq.innerText = "Sí"; // Sí, en serio no quiero
-                btnDer.innerText = "No"; // No, mejor vuelvo a pensarlo
+                btnIzq.innerText = "Sí"; 
+                btnDer.innerText = "No"; 
             } 
             
             else if (fase === 4) {
                 pregunta.innerText = "Última oportunidad, no habrá otra oportunidad. ¿Quieres cocinar para mí?😠";
                 
-                // Ambos botones se transforman en "No" con diseño gris secundario
+                
                 btnIzq.innerText = "si";
                 btnIzq.className = "btn-secundario";
                 
                 btnDer.innerText = "si";
                 btnDer.className = "btn-secundario";
                 
-                // Modificamos la acción del botón izquierdo temporalmente para esta pantalla
+                
                 btnIzq.onclick = regresarAlInicio;
             }
         }
@@ -178,7 +178,7 @@
             const card = document.getElementById('card');
             card.innerHTML = `
                 <div class="success-msg">
-                    ¡Felicidades! Actualmente acaba de comenzar una relación con <strong>Alex, tu hombre hahshd</strong> 😁❤️
+                    ¡Felicidades! Actualmente acaba de comenzar una relación con <strong>mi panza </strong> 😝❤️
                 </div>
             `;
         }
