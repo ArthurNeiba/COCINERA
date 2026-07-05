@@ -104,7 +104,6 @@
     <script>
         let fase = 1;
 
-       
         const pregunta = document.getElementById('pregunta');
         const btnIzq = document.getElementById('btn-izq');
         const btnDer = document.getElementById('btn-der');
@@ -123,24 +122,21 @@
 
         function clickIzquierdo() {
             if (fase === 1) {
-                
                 aceptarRelacion();
             } else if (fase === 2 || fase === 3) {
-                
                 avanzarFase();
+            } else if (fase === 4) {
+                aceptarRelacion();
             }
         }
 
         function clickDerecho() {
             if (fase === 1) {
-                
                 avanzarFase();
             } else if (fase === 2 || fase === 3) {
                 regresarAlInicio();
-
             } else if (fase === 4) {
-
-                regresarAlInicio();
+                aceptarRelacion();
             }
         }
 
@@ -162,15 +158,11 @@
             else if (fase === 4) {
                 pregunta.innerText = "Última oportunidad, no habrá otra oportunidad. ¿Quieres cocinar para mí?😠";
                 
-                
                 btnIzq.innerText = "si";
                 btnIzq.className = "btn-secundario";
                 
                 btnDer.innerText = "si";
                 btnDer.className = "btn-secundario";
-                
-                
-                btnIzq.onclick = regresarAlInicio;
             }
         }
 
