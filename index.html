@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi novia?</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fafafa;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: #222;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-principal {
+            background-color: #111;
+            color: #fff;
+        }
+
+        .btn-principal:hover {
+            background-color: #333;
+            transform: scale(1.05);
+        }
+
+        .btn-secundario {
+            background-color: #eaeaea;
+            color: #555;
+        }
+
+        .btn-secundario:hover {
+            background-color: #dddddd;
+        }
+
+        .success-msg {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #111;
+        }
+
+        .success-msg strong {
+            display: block;
+            margin-top: 10px;
+            font-size: 1.3rem;
+            color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="card">
+        <h1 id="pregunta">¿Quieres ser mi cocinera?💕🥰</h1>
+        <div class="buttons" id="btn-container">
+            <button class="btn-principal" id="btn-izq" onclick="clickIzquierdo()">Sí</button>
+            <button class="btn-secundario" id="btn-der" onclick="clickDerecho()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let fase = 1;
+
+        // Guarda los elementos para no repetir código
+        const pregunta = document.getElementById('pregunta');
+        const btnIzq = document.getElementById('btn-izq');
+        const btnDer = document.getElementById('btn-der');
+
+        function regresarAlInicio() {
+            fase = 1;
+            pregunta.innerText = "¿Quieres ser mi cocinera?";
+            
+            btnIzq.innerText = "Sí";
+            btnIzq.className = "btn-principal";
+            
+            btnDer.innerText = "No";
+            btnDer.className = "btn-secundario";
+            btnDer.style.display = "inline-block"; 
+        }
+
+        function clickIzquierdo() {
+            if (fase === 1) {
+                
+                aceptarRelacion();
+            } else if (fase === 2 || fase === 3) {
+                
+                avanzarFase();
+            }
+        }
+
+        function clickDerecho() {
+            if (fase === 1) {
+                
+                avanzarFase();
+            } else if (fase === 2 || fase === 3) {
+                regresarAlInicio();
+
+            } else if (fase === 4) {
+
+                regresarAlInicio();
+            }
+        }
+
+        function avanzarFase() {
+            fase++;
+
+            if (fase === 2) {
+                pregunta.innerText = "¿Estás segura de lo que estás eligiendo?🤔";
+                btnIzq.innerText = "Sí"; // Sí, estoy segura de rechazar
+                btnDer.innerText = "No"; // No, no estoy segura
+            } 
+            
+            else if (fase === 3) {
+                pregunta.innerText = "¿Realmente estás segura de que no quieres ser mi cocinera?🙁";
+                btnIzq.innerText = "Sí"; // Sí, en serio no quiero
+                btnDer.innerText = "No"; // No, mejor vuelvo a pensarlo
+            } 
+            
+            else if (fase === 4) {
+                pregunta.innerText = "Última oportunidad, no habrá otra oportunidad. ¿Quieres cocinar para mí?😠";
+                
+                // Ambos botones se transforman en "No" con diseño gris secundario
+                btnIzq.innerText = "si";
+                btnIzq.className = "btn-secundario";
+                
+                btnDer.innerText = "si";
+                btnDer.className = "btn-secundario";
+                
+                // Modificamos la acción del botón izquierdo temporalmente para esta pantalla
+                btnIzq.onclick = regresarAlInicio;
+            }
+        }
+
+        function aceptarRelacion() {
+            const card = document.getElementById('card');
+            card.innerHTML = `
+                <div class="success-msg">
+                    ¡Felicidades! Actualmente acaba de comenzar una relación con <strong>Alex, tu hombre hahshd</strong> 😁❤️
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
